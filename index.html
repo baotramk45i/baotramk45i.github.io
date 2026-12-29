@@ -9,17 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f9fc;
+      --bg: #f6f7fb;
       --surface: #ffffff;
       --primary: #5b4cf5;
       --primary-dark: #4338ca;
       --primary-soft: #eef2ff;
       --accent: #ec4899;
-      --text: #1e293b;
+      --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 20px 40px -14px rgba(91, 76, 245, 0.22);
+      --radius: 18px;
     }
 
     * {
@@ -35,9 +36,12 @@
     body {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 26px 26px;
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -47,19 +51,31 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header / Navbar */
+    /* Scroll Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
     }
 
     nav {
@@ -71,8 +87,10 @@
 
     .logo {
       font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary);
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       letter-spacing: -0.02em;
     }
 
@@ -80,44 +98,118 @@
       display: flex;
       gap: 24px;
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover {
       color: var(--primary);
     }
 
-    /* Hero Section */
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section with subtle animated glow */
     .hero {
-      padding: 72px 0 56px;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      position: relative;
+      padding: 76px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.35;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+
+    .hero::before {
+      width: 340px;
+      height: 340px;
+      background: #818cf8;
+      top: -60px;
+      left: -80px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      background: #f472b6;
+      bottom: -40px;
+      right: -60px;
+      animation-delay: 2s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 24px) scale(1.08); }
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.4fr 0.6fr;
-      gap: 40px;
+      gap: 44px;
       align-items: center;
     }
 
     .badge {
-      display: inline-block;
-      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
       color: var(--primary);
+      border: 1px solid #e0e7ff;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(91, 76, 245, 0.08);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.03em;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero h1 span {
@@ -128,8 +220,8 @@
 
     .hero p.lead {
       font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+      color: #475569;
+      margin-bottom: 26px;
       max-width: 620px;
     }
 
@@ -144,27 +236,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
       color: #ffffff;
-      box-shadow: 0 8px 20px -6px rgba(91, 76, 245, 0.5);
+      box-shadow: 0 10px 24px -8px rgba(91, 76, 245, 0.55);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(91, 76, 245, 0.7);
     }
 
     .btn-outline {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -172,6 +264,7 @@
     .btn-outline:hover {
       border-color: var(--primary);
       color: var(--primary);
+      transform: translateY(-2px);
     }
 
     .contact-inline {
@@ -180,15 +273,21 @@
       gap: 16px;
       font-size: 0.88rem;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .avatar-card {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
       padding: 14px;
       border-radius: 24px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px -15px rgba(91, 76, 245, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       text-align: center;
+      transition: transform 0.35s ease;
+    }
+
+    .avatar-card:hover {
+      transform: translateY(-6px) rotate(0.8deg);
     }
 
     .avatar-card img {
@@ -202,14 +301,14 @@
 
     .avatar-caption {
       margin-top: 12px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* Stats Bar */
     .stats {
-      margin-top: -12px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
 
     .stats-grid {
@@ -222,36 +321,45 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: #c7d2fe;
+      box-shadow: var(--shadow-hover);
     }
 
     .stat-number {
-      font-size: 1.75rem;
+      font-size: 2rem;
       font-weight: 800;
-      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1.2;
       margin-bottom: 4px;
     }
 
     .stat-label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 48px 0;
     }
 
     .section-header {
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .section-header h2 {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -262,17 +370,17 @@
       font-size: 0.96rem;
     }
 
-    /* Cards & Grid */
+    /* Cards & Grids */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
@@ -281,16 +389,94 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-5px);
+      border-color: #c7d2fe;
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Project Card with Asset Image */
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eef2ff, #fce7f3);
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.06);
+    }
+
+    .media-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(2px);
+    }
+
+    .project-media:hover .media-overlay {
+      opacity: 1;
+    }
+
+    .media-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      text-align: center;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5d0fe 100%);
+    }
+
+    .media-placeholder span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
     }
 
     .project-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
@@ -298,25 +484,25 @@
       border-radius: 6px;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .card h3 {
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card .meta {
       font-size: 0.85rem;
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 12px;
     }
 
     .card ul {
       padding-left: 18px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: #334155;
     }
 
@@ -353,7 +539,7 @@
 
     .exp-date {
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
       padding: 4px 12px;
@@ -362,14 +548,14 @@
 
     /* Skills Pills */
     .skill-group h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
+      font-size: 1.02rem;
+      margin-bottom: 8px;
     }
 
     .skill-group p {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .pills {
@@ -385,21 +571,27 @@
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
+      transition: all 0.2s ease;
     }
 
-    /* Footer / Contact */
+    .pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Footer / CTA */
     .cta-box {
-      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 55%, var(--accent) 100%);
       color: #ffffff;
-      border-radius: 24px;
-      padding: 42px 32px;
+      border-radius: 26px;
+      padding: 46px 32px;
       text-align: center;
-      margin-top: 20px;
-      box-shadow: 0 20px 40px -15px rgba(91, 76, 245, 0.45);
+      margin-top: 16px;
+      box-shadow: 0 24px 48px -18px rgba(91, 76, 245, 0.5);
     }
 
     .cta-box h2 {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       margin-bottom: 10px;
     }
 
@@ -424,7 +616,7 @@
 
     .btn-white:hover {
       background: #f8fafc;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     footer {
@@ -434,48 +626,75 @@
       color: var(--text-muted);
     }
 
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 14px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .avatar-card {
-        max-width: 300px;
-        margin: 0 auto;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .avatar-card { max-width: 300px; margin: 0 auto; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 44px 0 36px;
-      }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <div class="progress-bar" id="progressBar"></div>
+
   <!-- Navigation -->
   <header>
     <div class="container">
       <nav>
-        <a href="#" class="logo">Bảo Trâm.</a>
+        <a href="#" class="logo">Bảo Trâm</a>
         <div class="nav-links">
-          <a href="#projects">Thành tích</a>
+          <a href="#projects">Dự án</a>
           <a href="#experience">Kinh nghiệm</a>
           <a href="#skills">Kỹ năng</a>
           <a href="#education">Học vấn</a>
@@ -489,14 +708,14 @@
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
-        <div>
-          <span class="badge">Content Creator • Marketing • Community Growth</span>
+        <div class="reveal visible">
+          <span class="badge"><span class="badge-dot"></span> Sẵn sàng nhận dự án Content & Marketing</span>
           <h1>Xin chào, mình là <span>Nguyễn Vũ Bảo Trâm</span></h1>
           <p class="lead">
-            Mình có 2 năm kinh nghiệm thực chiến sản xuất video ngắn (TikTok, Reels, Shorts), xây dựng cộng đồng và vận hành chiến dịch Marketing. Thế mạnh của mình là biến insight đời thường thành nội dung giàu cảm xúc, giữ chân người xem cao (High Retention) và tối ưu chuyển đổi tự nhiên (Organic NIU) dựa trên dữ liệu thực tế.
+            Mình có 2 năm kinh nghiệm thực chiến sản xuất video ngắn (TikTok, Reels, Shorts), xây dựng cộng đồng và vận hành chiến dịch Marketing. Thế mạnh của mình là biến insight đời thường thành nội dung giữ chân người xem cao (High Retention) và tối ưu chuyển đổi tự nhiên (Organic NIU) dựa trên dữ liệu.
           </p>
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Xem dự án & Thành tích</a>
+            <a href="#projects" class="btn btn-primary">Xem Case Studies & Assets</a>
             <a href="#contact" class="btn btn-outline">Liên hệ hợp tác</a>
           </div>
           <div class="contact-inline">
@@ -505,7 +724,7 @@
             <span>✉️ tramnguyen97cva@gmail.com</span>
           </div>
         </div>
-        <div class="avatar-card">
+        <div class="avatar-card reveal visible">
           <img src="avatar.jpg" alt="Nguyễn Vũ Bảo Trâm" onerror="this.style.display='none'; this.parentElement.querySelector('.avatar-fallback').style.display='flex';" />
           <div class="avatar-fallback" style="display:none; aspect-ratio:4/5; border-radius:16px; background:linear-gradient(135deg,#eef2ff,#fce7f3); align-items:center; justify-content:center; flex-direction:column; color:#4338ca; font-weight:700; font-size:2.4rem;">
             BT
@@ -517,72 +736,105 @@
     </div>
   </section>
 
-  <!-- Key Metrics -->
-  <div class="stats">
+  <!-- Key Metrics (Animated Counter) -->
+  <div class="stats reveal">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-number">9M+</div>
+          <div class="stat-number" data-target="9" data-suffix="M+">0</div>
           <div class="stat-label">Lượt xem video tự nhiên (3 tháng)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">50K+</div>
+          <div class="stat-number" data-target="50" data-suffix="K+">0</div>
           <div class="stat-label">Followers tăng trưởng đa kênh</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">90K+</div>
+          <div class="stat-number" data-target="90" data-suffix="K+">0</div>
           <div class="stat-label">NIU chuyển đổi từ Clip Ads</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">100%</div>
+          <div class="stat-number" data-target="100" data-suffix="%">0</div>
           <div class="stat-label">Tỷ lệ phản hồi cộng đồng (< 1 giờ)</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Featured Projects / Channels -->
+  <!-- Featured Projects with Image Assets -->
   <section id="projects">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>Dự án & Thành tích Marketing nổi bật</h2>
-        <p>Các chiến dịch tăng trưởng kênh, sản xuất Short-video và tối ưu chuyển đổi tự nhiên (Organic) đã thực hiện.</p>
+        <p>Bấm vào hình ảnh từng dự án để phóng to xem chi tiết kết quả / ấn phẩm.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
-          <span class="project-tag">Case Study • Game Launch</span>
-          <h3>Học Viện Huyền Thoại</h3>
-          <div class="meta">30K+ Followers • 4M+ Organic Views</div>
-          <ul>
-            <li>Đạt 10.000 followers trong 7 ngày đầu và tổng kênh vượt 30.000 followers.</li>
-            <li>Sản xuất chuỗi video ngắn đạt hơn <strong>4 triệu lượt xem tự nhiên</strong> trong 3 tháng (4 video từ 500K – 2 triệu views), kéo về 8.000+ followers mới.</li>
-            <li>Tối ưu Hook & tiết tấu dựng giúp tỷ lệ giữ chân 3s đầu đạt <strong>42%</strong>, tương tác trung bình <strong>7.5%/video</strong>.</li>
-            <li>Clip Ads conversion mang về <strong>50K+ NIU</strong>; tỷ lệ chuyển đổi đạt ~40%.</li>
-          </ul>
+        <!-- Project 1 -->
+        <div class="card project-card reveal">
+          <div class="project-media" onclick="openLightbox(this)">
+            <img src="hoc-vien-huyen-thoai.jpg" alt="Asset Học Viện Huyền Thoại" onerror="this.style.display='none'; this.parentElement.querySelector('.media-placeholder').style.display='flex';" />
+            <div class="media-placeholder" style="display:none;">
+              🖼️ Thêm ảnh: hoc-vien-huyen-thoai.jpg
+              <span>Ảnh banner / số liệu view / clip nổi bật</span>
+            </div>
+            <div class="media-overlay">🔍 Bấm để phóng to</div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Case Study • Game Launch</span>
+            <h3>Học Viện Huyền Thoại</h3>
+            <div class="meta">30K+ Followers • 4M+ Organic Views</div>
+            <ul>
+              <li>Đạt 10.000 followers trong 7 ngày đầu và tổng kênh vượt 30.000 followers.</li>
+              <li>Sản xuất chuỗi video ngắn đạt hơn <strong>4 triệu lượt xem tự nhiên</strong> trong 3 tháng (4 video từ 500K – 2 triệu views), kéo về 8.000+ followers mới.</li>
+              <li>Tối ưu Hook giúp tỷ lệ giữ chân 3s đầu đạt <strong>42%</strong>, tương tác TB <strong>7.5%/video</strong>.</li>
+              <li>Clip Ads conversion mang về <strong>50K+ NIU</strong>; chuyển đổi ~40%.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="card">
-          <span class="project-tag">Case Study • VN & Global</span>
-          <h3>Demon King: Legend</h3>
-          <div class="meta">10K+ Followers / <30 ngày • 2.5M+ Views</div>
-          <ul>
-            <li>Xây dựng Fanpage thị trường Việt Nam & Global vượt mốc 10.000+ followers/kênh dưới 30 ngày.</li>
-            <li>Chuỗi short-video đạt hơn <strong>2.5 triệu lượt xem tự nhiên</strong> trong 3 tháng (4 video đạt 500K – 1 triệu views), mang về 5.000+ followers mới.</li>
-            <li>Clip Ads conversion đạt <strong>20K+ NIU</strong>; tỷ lệ chuyển đổi đạt ~30%.</li>
-            <li>Duy trì tỷ lệ phản hồi cộng đồng 100% trong vòng 1 giờ.</li>
-          </ul>
+        <!-- Project 2 -->
+        <div class="card project-card reveal">
+          <div class="project-media" onclick="openLightbox(this)">
+            <img src="demon-king.jpg" alt="Asset Demon King: Legend" onerror="this.style.display='none'; this.parentElement.querySelector('.media-placeholder').style.display='flex';" />
+            <div class="media-placeholder" style="display:none;">
+              🖼️ Thêm ảnh: demon-king.jpg
+              <span>Ảnh Fanpage / Global launch / kết quả</span>
+            </div>
+            <div class="media-overlay">🔍 Bấm để phóng to</div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Case Study • VN & Global</span>
+            <h3>Demon King: Legend</h3>
+            <div class="meta">10K+ Followers / <30 ngày • 2.5M+ Views</div>
+            <ul>
+              <li>Xây dựng Fanpage thị trường Việt Nam & Global vượt mốc 10.000+ followers/kênh dưới 30 ngày.</li>
+              <li>Chuỗi short-video đạt hơn <strong>2.5 triệu lượt xem tự nhiên</strong> trong 3 tháng (4 video đạt 500K – 1 triệu views), mang về 5.000+ followers mới.</li>
+              <li>Clip Ads conversion đạt <strong>20K+ NIU</strong>; tỷ lệ chuyển đổi ~30%.</li>
+              <li>Duy trì tỷ lệ phản hồi cộng đồng 100% trong vòng 1 giờ.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="card">
-          <span class="project-tag">Case Study • Organic NIU</span>
-          <h3>Pixel Đại Chiến</h3>
-          <div class="meta">9.300+ Organic NIU (0đ Ads)</div>
-          <ul>
-            <li>Đạt trên 10.000 followers chỉ sau chưa tới 20 ngày ra mắt.</li>
-            <li>Sản xuất chuỗi clip tự nhiên mang về <strong>9.300+ NIU (0đ ngân sách quảng cáo)</strong>: TikTok 3.4K (CTR 19,26%), Facebook 3K (CTR 2,2%), Google 2.9K (CTR 2,4%).</li>
-            <li>Đạt <strong>2.5 triệu+ lượt xem tự nhiên</strong> trong 3 tháng; Clip Ads conversion đạt 20K+ NIU.</li>
-            <li>Chuyển đổi ~30% và phản hồi cộng đồng 100% dưới 1 giờ.</li>
-          </ul>
+        <!-- Project 3 -->
+        <div class="card project-card reveal">
+          <div class="project-media" onclick="openLightbox(this)">
+            <img src="pixel-dai-chien.jpg" alt="Asset Pixel Đại Chiến" onerror="this.style.display='none'; this.parentElement.querySelector('.media-placeholder').style.display='flex';" />
+            <div class="media-placeholder" style="display:none;">
+              🖼️ Thêm ảnh: pixel-dai-chien.jpg
+              <span>Ảnh thống kê CTR / Organic NIU</span>
+            </div>
+            <div class="media-overlay">🔍 Bấm để phóng to</div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Case Study • Organic NIU</span>
+            <h3>Pixel Đại Chiến</h3>
+            <div class="meta">9.300+ Organic NIU (0đ Ads)</div>
+            <ul>
+              <li>Đạt trên 10.000 followers chỉ sau chưa tới 20 ngày ra mắt.</li>
+              <li>Chuỗi clip tự nhiên mang về <strong>9.300+ NIU (0đ Ads)</strong>: TikTok 3.4K (CTR 19,26%), Facebook 3K (CTR 2,2%), Google 2.9K (CTR 2,4%).</li>
+              <li>Đạt <strong>2.5 triệu+ lượt xem tự nhiên</strong> trong 3 tháng; Clip Ads conversion đạt 20K+ NIU.</li>
+              <li>Chuyển đổi ~30% và phản hồi cộng đồng 100% dưới 1 giờ.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -591,12 +843,12 @@
   <!-- Experience -->
   <section id="experience">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>Kinh nghiệm làm việc</h2>
         <p>Sự kết hợp giữa tư duy sáng tạo nội dung, điều phối chiến dịch Marketing và nền tảng phân tích dữ liệu.</p>
       </div>
       <div class="timeline">
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
               <div class="exp-role">Quản trị Chiến dịch & Lập kế hoạch Marketing (Campaign Coordinator)</div>
@@ -612,7 +864,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
               <div class="exp-role">Quản trị Cộng đồng & Nội dung (Content Creator)</div>
@@ -621,14 +873,14 @@
             <span class="exp-date">12/2024 – Hiện tại</span>
           </div>
           <ul>
-            <li>Xây dựng kế hoạch nội dung cho hệ thống Fanpage & Discord từ giai đoạn tạo kênh, ra mắt sản phẩm (Launch) đến vận hành ổn định theo tuần/tháng/quý.</li>
+            <li>Xây dựng kế hoạch nội dung cho hệ thống Fanpage & Discord từ giai đoạn tạo kênh, ra mắt sản phẩm (Launch) đến vận hành ổn định.</li>
             <li>Bắt trend, nghiên cứu đối thủ, lên ý tưởng và trực tiếp sản xuất chuỗi short-video (TikTok, Reels, Shorts) khai thác tính năng, PK, sự kiện và câu chuyện cộng đồng.</li>
             <li>Điều phối chiến dịch ra mắt trailer đạt xấp xỉ <strong>2 triệu lượt xem trên YouTube</strong>, góp phần tăng 1.347 người chơi mới; kết nối và làm việc với Influencers/Talents.</li>
             <li>Chăm sóc cộng đồng, làm cầu nối phản hồi giữa người chơi và đội ngũ Vận hành (Operation); đo lường chỉ số để liên tục tối ưu kịch bản.</li>
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
               <div class="exp-role">Quản trị Thương hiệu (Freelancer)</div>
@@ -642,7 +894,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
               <div class="exp-role">Kiểm soát & Đảm bảo chất lượng phần mềm (QC/QA – Tester)</div>
@@ -662,12 +914,12 @@
   <!-- Skills -->
   <section id="skills">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>Kỹ năng & Công cụ chuyên môn</h2>
         <p>Bộ kỹ năng bổ trợ trọn quy trình từ lên ý tưởng, sản xuất nội dung đến đo lường và tối ưu.</p>
       </div>
       <div class="grid-3">
-        <div class="card skill-group">
+        <div class="card skill-group reveal">
           <h3>📣 Content & Marketing</h3>
           <p>Lập kế hoạch nội dung, bắt trend, tối ưu Hook/Retention cho video ngắn, xây dựng cộng đồng và điều phối Influencers.</p>
           <div class="pills">
@@ -677,7 +929,7 @@
             <span class="pill">Event Coordination</span>
           </div>
         </div>
-        <div class="card skill-group">
+        <div class="card skill-group reveal">
           <h3>📊 Dữ liệu & Tối ưu</h3>
           <p>Nghiên cứu hành vi khách hàng, phân tích hiệu suất chiến dịch, quản trị khủng hoảng và tối ưu phễu chuyển đổi.</p>
           <div class="pills">
@@ -687,7 +939,7 @@
             <span class="pill">QC/QA Mindset</span>
           </div>
         </div>
-        <div class="card skill-group">
+        <div class="card skill-group reveal">
           <h3>🎨 Công cụ sáng tạo & AI</h3>
           <p>Dựng video nhanh, thiết kế ấn phẩm truyền thông và ứng dụng AI để tăng tốc độ nghiên cứu, viết kịch bản.</p>
           <div class="pills">
@@ -704,21 +956,21 @@
   <!-- Education -->
   <section id="education">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>Học vấn & Chứng chỉ</h2>
       </div>
       <div class="grid-2">
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
-              <h3>Trường Đại học Khoa học – Đại học Huế</h3>
+              <h3>Trường Đại học Khoa học - Đại học Huế</h3>
               <div class="meta">Chuyên ngành Công nghệ Phần mềm • Khoa CNTT</div>
             </div>
             <span class="exp-date">2021 – 2025</span>
           </div>
           <p style="font-size:0.92rem; color:var(--text-muted);">Tốt nghiệp loại <strong>Giỏi</strong> với điểm trung bình tích lũy <strong>GPA: 3.43</strong> (07/2025).</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <div class="exp-header">
             <div>
               <h3>IELTS</h3>
@@ -735,8 +987,8 @@
   <!-- Contact CTA -->
   <section id="contact">
     <div class="container">
-      <div class="cta-box">
-        <h2>Sẵn sàng đồng hành cho dự án mới</h2>
+      <div class="cta-box reveal">
+        <h2>Sẵn sàng đồng hành cùng các dự án mới</h2>
         <p>Mình luôn cởi mở với các cơ hội hợp tác ở vị trí Content Creator, Social Media / Marketing Executive hoặc Community Manager.</p>
         <div class="cta-links">
           <a href="mailto:tramnguyen97cva@gmail.com" class="btn btn-white">✉️ tramnguyen97cva@gmail.com</a>
@@ -748,9 +1000,86 @@
 
   <footer>
     <div class="container">
-      © 2026 Nguyễn Vũ Bảo Trâm. Portfolio được xây dựng trên GitHub Pages.
+      © 2026 Nguyễn Vũ Bảo Trâm.
     </div>
   </footer>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // Scroll Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((el) => revealObserver.observe(el));
+
+    // Animated Stat Counters
+    const counters = document.querySelectorAll('.stat-number');
+    let counterStarted = false;
+    const statsSection = document.querySelector('.stats');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counterStarted) {
+        counterStarted = true;
+        counters.forEach((counter) => {
+          const target = +counter.getAttribute('data-target');
+          const suffix = counter.getAttribute('data-suffix') || '';
+          const duration = 1200;
+          const stepTime = 20;
+          const steps = duration / stepTime;
+          const increment = target / steps;
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target + suffix;
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current) + suffix;
+            }
+          }, stepTime);
+        });
+      }
+    }, { threshold: 0.3 });
+
+    if (statsSection) counterObserver.observe(statsSection);
+
+    // Lightbox for Project Assets
+    function openLightbox(mediaEl) {
+      const img = mediaEl.querySelector('img');
+      if (!img || img.style.display === 'none') return;
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
 </body>
 </html>
